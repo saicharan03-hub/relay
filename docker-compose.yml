@@ -1,0 +1,13 @@
+# One container, SQLite, 4 embedded workers:   docker compose up --build
+# Scale out (PostgreSQL + API + workers):      docker compose -f docker-compose.scale.yml up --build
+services:
+  relay:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      RELAY_SECRET_KEY: ${RELAY_SECRET_KEY:?set RELAY_SECRET_KEY to a long random string}
+      RELAY_WORKERS: "4"
+    volumes: ["relay-data:/data"]
+    restart: unless-stopped
+volumes:
+  relay-data:

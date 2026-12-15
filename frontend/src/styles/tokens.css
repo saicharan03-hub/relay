@@ -1,0 +1,35 @@
+:root {
+  /* surfaces: cool chalk, white panels, ink navy text */
+  --chalk: #F3F5FB;
+  --paper: #FFFFFF;
+  --ink: #0E1630;
+  --ink-2: #3F4A6B;
+  --ink-3: #66708F;
+  --line: #E4E8F2;
+  --line-2: #D2D8E8;
+  --wash: #F8F9FD;
+
+  /* the one accent: ultramarine */
+  --blue: #2B45F5;
+  --blue-d: #1E33CC;
+  --blue-l: #E8ECFF;
+
+  /* job states: each stage of the relay has its own colour */
+  --s-waiting: #8656F2;
+  --s-queued: #5A6D9B;
+  --s-running: #2B45F5;
+  --s-retrying: #CE8A00;
+  --s-succeeded: #0F9560;
+  --s-dead: #DB3B47;
+  --s-cancelled: #8B95B1;
+
+  --r-panel: 20px;
+  --r-ctl: 11px;
+  --shadow-float: 0 18px 50px -12px rgba(14, 22, 48, .28), 0 2px 8px rgba(14, 22, 48, .08);
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --spring: cubic-bezier(.34, 1.45, .5, 1);
+
+  --font-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+}

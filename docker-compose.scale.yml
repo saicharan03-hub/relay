@@ -1,0 +1,34 @@
+# Shared PostgreSQL, one API process (HTTP + WebSockets only) and several worker processes.
+#   docker compose -f docker-compose.scale.yml up --build
+#   docker compose -f docker-compose.scale.yml up --build --scale worker=6     # more worker containers
+# Workers pull from the same queue with FOR UPDATE SKIP LOCKED; job events reach the API through LISTEN/NOTIFY.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: relay, POSTGRES_PASSWORD: relay, POSTGRES_DB: relay }
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U relay"], interval: 3s, timeout: 3s, retries: 20 }
+
+  api:
+    build: .
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    environment: &env
+      RELAY_SECRET_KEY: ${RELAY_SECRET_KEY:?set RELAY_SECRET_KEY to a long random string}
+      RELAY_DATABASE_URL: postgresql+psycopg://relay:relay@db:5432/relay
+      RELAY_START_WORKERS: "0"
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    depends_on: { db: { condition: service_healthy }, api: { condition: service_started } }
+    environment:
+      <<: *env
+      RELAY_START_WORKERS: "1"
+      RELAY_WORKERS: "4"
+    deploy: { replicas: 3 }
+    restart: unless-stopped
+
+volumes:
+  pg-data:
